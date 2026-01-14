@@ -60,7 +60,7 @@ export default async function ticketRoutes(fastify: FastifyInstance) {
             tags: ['Tickets'],
             body: {
                 type: 'object',
-                required: ['created_by', 'tenant_id', 'title', 'description', 'category', 'due_at'],
+                required: ['created_by', 'tenant_id', 'title', 'description'],
                 properties: {
                     created_by: { type: 'string' },
                     tenant_id: { type: 'string' },
@@ -134,7 +134,7 @@ export default async function ticketRoutes(fastify: FastifyInstance) {
                 },
             },
             response: {
-                204: { type: 'null', description: 'No Content' },
+                204: { description: 'No Content' },
                 404: { type: 'object', properties: { error: { type: 'string' } } },
             },
         },

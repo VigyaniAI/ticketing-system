@@ -1,0 +1,236 @@
+{
+    "info": {
+        "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        "name": "Ticketing System API",
+        "description": "API documentation for the Ticketing System",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Health",
+            "item": [
+                {
+                    "name": "Health Check",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/tickets/health",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "tickets",
+                                "health"
+                            ]
+                        },
+                        "description": "Check API health status"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Tickets",
+            "item": [
+                {
+                    "name": "List Tickets",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/tickets?status=&priority=&tenant_id=&category=&tags=&search=",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "tickets"
+                            ],
+                            "query": [
+                                {
+                                    "key": "status",
+                                    "value": "",
+                                    "description": "Filter by status (OPEN, IN_PROGRESS, RESOLVED, CLOSED)"
+                                },
+                                {
+                                    "key": "priority",
+                                    "value": "",
+                                    "description": "Filter by priority (LOW, MEDIUM, HIGH, CRITICAL)"
+                                },
+                                {
+                                    "key": "tenant_id",
+                                    "value": "",
+                                    "description": "Filter by tenant ID"
+                                },
+                                {
+                                    "key": "category",
+                                    "value": "",
+                                    "description": "Filter by category"
+                                },
+                                {
+                                    "key": "tags",
+                                    "value": "",
+                                    "description": "Filter by tags"
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "",
+                                    "description": "Search term"
+                                }
+                            ]
+                        },
+                        "description": "List tickets with optional filters"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Ticket",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"created_by\": \"user123\",\n    \"tenant_id\": \"tenant456\",\n    \"title\": \"Sample Ticket Title\",\n    \"description\": \"Detailed description of the issue\",\n    \"category\": \"Support\",\n    \"priority\": \"MEDIUM\",\n    \"tags\": [\"bug\", \"urgent\"],\n    \"due_at\": \"2026-01-20T12:00:00Z\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/tickets",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "tickets"
+                            ]
+                        },
+                        "description": "Create a new ticket. Required fields: created_by, tenant_id, title, description"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Ticket by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/tickets/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "tickets",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "ticket_id_here",
+                                    "description": "Ticket ID"
+                                }
+                            ]
+                        },
+                        "description": "Get a specific ticket by its ID"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Ticket",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"assigned_to\": \"agent789\",\n    \"title\": \"Updated Ticket Title\",\n    \"description\": \"Updated description\",\n    \"status\": \"IN_PROGRESS\",\n    \"priority\": \"HIGH\",\n    \"tags\": [\"bug\", \"priority\"]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/tickets/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "tickets",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "ticket_id_here",
+                                    "description": "Ticket ID"
+                                }
+                            ]
+                        },
+                        "description": "Update an existing ticket. All fields are optional."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Ticket",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/tickets/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "tickets",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "ticket_id_here",
+                                    "description": "Ticket ID"
+                                }
+                            ]
+                        },
+                        "description": "Soft delete a ticket"
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        },
+        {
+            "listen": "test",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:3000",
+            "type": "string"
+        }
+    ]
+}
