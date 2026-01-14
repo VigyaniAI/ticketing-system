@@ -63,7 +63,7 @@ const TicketSchema: Schema = new Schema(
         },
         category: {
             type: String,
-            required: true,
+            default: '',
         },
         tags: {
             type: [String],
@@ -81,7 +81,7 @@ const TicketSchema: Schema = new Schema(
         },
         due_at: {
             type: Date,
-            required: true,
+            default: null,
         },
         resolved_at: {
             type: Date,

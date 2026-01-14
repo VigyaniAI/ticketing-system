@@ -43,7 +43,22 @@ curl http://localhost:3000/health
 ```
 
 ### Create a Ticket
+
+**Required fields:** `created_by`, `tenant_id`, `title`, `description`  
+**Optional fields:** `category`, `priority`, `tags`, `due_at`
+
 ```bash
+# Minimal request (required fields only)
+curl -X POST http://localhost:3000/api/tickets \
+  -H "Content-Type: application/json" \
+  -d '{
+        "created_by": "00000000-0000-0000-0000-000000000001",
+        "tenant_id": "00000000-0000-0000-0000-000000000002",
+        "title": "Unable to login",
+        "description": "User receives 403 error on dashboard"
+      }'
+
+# Full request (all fields)
 curl -X POST http://localhost:3000/api/tickets \
   -H "Content-Type: application/json" \
   -d '{
