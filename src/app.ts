@@ -12,11 +12,11 @@ const app = fastify({
     },
 });
 
-// Add CORS headers to all responses
-app.addHook('onSend', async (request: FastifyRequest, reply: FastifyReply) => {
-    reply.header('Access-Control-Allow-Origin', '*');
-    reply.header('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS,HEAD');
-    reply.header('Access-Control-Allow-Headers', 'Content-Type,Authorization,Accept');
+// Register CORS plugin - handles all preflight requests automatically
+await app.register(fastifyCors, {
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS', 'HEAD'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
 });
 
 // Register Swagger
@@ -41,15 +41,6 @@ await app.register(fastifySwaggerUi, {
         docExpansion: 'list',
         deepLinking: false,
     },
-});
-
-// Global OPTIONS handler for CORS preflight (must be before routes)
-app.options('/api/tickets/:id', async (request: FastifyRequest, reply: FastifyReply) => {
-    reply.header('Access-Control-Allow-Origin', '*');
-    reply.header('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS,HEAD');
-    reply.header('Access-Control-Allow-Headers', 'Content-Type,Authorization,Accept');
-    reply.header('Access-Control-Max-Age', '86400');
-    return reply.code(204).send();
 });
 
 // Register routes
